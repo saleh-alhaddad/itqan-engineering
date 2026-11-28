@@ -50,7 +50,7 @@ route and proceed.
 | A safe release with rollback + GO/NO-GO | [skills/release/SKILL.md](skills/release/SKILL.md) |
 | UI/UX design or a UI audit (web/mobile) | [skills/design/SKILL.md](skills/design/SKILL.md) |
 | A learning roadmap, or onboarding onto this codebase | [skills/learn/SKILL.md](skills/learn/SKILL.md) |
-| A whole-app health analysis / feature audit by an expert panel | [skills/assess/SKILL.md](skills/assess/SKILL.md) |
+| A whole-app health analysis / feature audit by an expert panel, or where the code's structure hurts (hot spots, shallow modules) | [skills/assess/SKILL.md](skills/assess/SKILL.md) |
 | To see or steer what the suite has learned about how they decide | [skills/engineer/SKILL.md](skills/engineer/SKILL.md), its *Judgment requests* |
 
 3. **Discipline packs** (auto-selected by detected stack) live in

@@ -2,7 +2,8 @@
 name: assess
 description: >-
   Whole-app health report from a panel of experts — how the features connect, which are
-  strong, which are weak, and what to improve, with market evidence. App-level, not diff-level.
+  strong, which are weak, and what to improve, with market evidence. Also a structure-only
+  pass: measured hot spots and shallow modules. App-level, not diff-level.
 disable-model-invocation: true
 ---
 
@@ -27,6 +28,11 @@ is "we need net-new X", hand that to `discover` (or straight to `define` if the 
 chose). Don't run both from one ambiguous ask — existing-feature health leads here. If a run
 is already active, read `state.json.mode` for the multi/single answer instead of re-asking.
 
+**A structure-only ask** ("where is the architecture hurting us", "what should we refactor
+first") runs Step 2's structural evidence and the Software-engineer lens alone. Skip the
+domain, product, and market lenses, skip Step 1's questions, and say in the report that
+they were not run. It is cheap enough to repeat as the code moves; the full panel is not.
+
 ## Step 1 — Two questions, once
 
 1. "Run the expert panel as **multiple parallel agents**, or **one agent playing all
@@ -46,6 +52,20 @@ read-only queries from the app's own schema, run them via a connected data tool 
 to the user to run — and ask only for what can't be measured (§14, never invent). Map the
 feature inventory and how features connect (data flows, shared models, entry points).
 
+**Structural evidence is measured, never sensed.** Three numbers, each from a command run in
+this run (§5.1), each written into the report with the window or search that produced it:
+
+- **Churn** — how many commits touched each file in a stated window (default: the last 12
+  months; say the window). `git log --since=<window> --name-only --format=` lists one path
+  per touch; count them per path with whatever the platform's shell has (§9). Keep only
+  paths that still exist: the listing includes deleted files. A rename splits one file's
+  count across two names, so re-count each file you are about to name with
+  `git log --follow --oneline -- <file>`. `git rev-parse --is-shallow-repository` answering
+  `true`, or no repository at all, means churn is **unmeasured**: say so, never estimate it.
+- **Size** — the line count of the files churn ranked highest.
+- **Callers** — for a module you suspect is shallow, the number of call sites, found by
+  searching two ways (§5.2).
+
 ## Step 3 — The expert panel (five lenses)
 
 Each lens reviews the same evidence and reports findings *with the evidence cited*:
@@ -56,7 +76,24 @@ Each lens reviews the same evidence and reports findings *with the evidence cite
   the user; never a workflow described from memory as fact (§14).
 - **Software engineer**: architecture health, feature coupling, test coverage of core flows
   (from a coverage run in this run, §5.1, or said to be unmeasured), fragile or dead areas
-  (structural signals only — line-level review belongs to `inspect`).
+  (structural signals only — line-level review belongs to `inspect`). Two findings this lens
+  always looks for, from Step 2's numbers:
+  - **Hot spots** — files high in *both* churn and size. A large file that changes often is
+    where structure costs the team most. Churn alone is active work; size alone is a stable
+    large file. Neither is a finding by itself.
+  - **Shallow modules, by the deletion test** — for a module or layer, ask what its callers
+    would have to do if it were deleted. If they would barely change, it adds an interface
+    and hides nothing: count the functions that only forward a call, against the module's
+    total. If its logic would reappear in each caller, it is earning its place, and the
+    caller count says how much.
+
+  Each structural candidate names its files, its measured signal, what it has cost (the
+  commits or changelog entries where it made a change harder, §13.1), and the direction of
+  the change — not a designed interface, which is `define`'s and `blueprint`'s work once the
+  user picks one. Its rating is fixed by the evidence, not by conviction: **Strong** = two
+  independent measured signals and a cited cost · **Worth exploring** = one measured signal
+  · **Speculative** = reasoned from reading the code, nothing measured, and labelled an
+  unverified suggestion (§14).
 - **Product (PM)**: completeness of each feature's journey (empty/error/edge states,
   onboarding, discoverability), features that exist but don't compose into outcomes.
 - **Market analyst**: how the feature set compares to the market **as of today's date —
@@ -80,6 +117,9 @@ Write `assessment.md` in a task folder (bootstrap per §1):
 ## Strong                 — what's genuinely good, and why (evidence)
 ## Needs improvement      — ranked: what's weak/thin, why it matters, the concrete fix,
                             which expert flagged it, value vs. effort
+## Structure              — hot spots and shallow modules: files, the measured signal with
+                            its window or search, the cost, the direction, the rating.
+                            "Churn unmeasured" or "none found" is a valid entry
 ## Market position        — cited comparison; table-stakes gaps
 ## Recommended next moves — the 1–3 to do first
 ```
@@ -122,6 +162,8 @@ Directly invoked, no orchestrator will do it for you.
 | "This feature feels weak" | On what? The changelog, measured usage, or a cited market comparison — name it (§14, §19). |
 | "The app looks fairly complete" | Complete against the product's stated goal, not against your sense of a finished app. |
 | "I should recommend some improvements" | An honest "nothing here is worth changing yet" is a valid report (§18). Invented improvements cost the team real quarters. |
+| "This module is a mess, it should be refactored" | A mess by which number? Churn, size, callers. With none of them it is Speculative, and the report says so. |
+| "No git history here, I'll judge churn from how the code reads" | Code does not show how often it changed. Write "churn unmeasured" and rate without it. |
 | "Competitors all have this, so it's table-stakes" | Cite the competitors you actually checked, at today's date (§17). "Everyone has it" is the shape of a guess. |
 | "Usage data isn't available, I'll estimate" | Never invent a number. Say the data is missing, hand over the query that would answer it, and label the verdict provisional. |
 

@@ -11,11 +11,11 @@ link, which are strong, which are thin, and where you stand against the market.
 flowchart TD
   E[evidence base: code · feature changelog ·<br/>measured usage · docs] --> P{{five expert lenses}}
   P --> L1[domain expert:<br/>real workflows served?]
-  P --> L2[software engineer:<br/>coupling · fragile areas]
+  P --> L2[software engineer:<br/>coupling · fragile areas ·<br/>hot spots · shallow modules]
   P --> L3[PM: incomplete journeys ·<br/>features that don't compose]
   P --> L4[market analyst:<br/>cited, today's date]
   P --> L5[improvement lead:<br/>value vs effort synthesis]
-  L1 & L2 & L3 & L4 & L5 --> R[assessment.md:<br/>feature map · Strong · Needs improvement ·<br/>market position · next moves]
+  L1 & L2 & L3 & L4 & L5 --> R[assessment.md:<br/>feature map · Strong · Needs improvement ·<br/>Structure · market position · next moves]
   R --> H[your pick → define/blueprint ⛔]
 ```
 
@@ -24,18 +24,25 @@ flowchart TD
 - **"Which features are weak?"** — periodic product health checks.
 - **Before planning a big quarter** — its ranked "next moves" feed `discover`/`define`.
 - **Inherited products** — a new owner's honest map of what's actually there.
+- **"Where is the architecture hurting us?"** — a structure-only pass: the engineer lens
+  alone, no market research, cheap enough to repeat as the code moves.
 
 ## Example
 
 ```
 itqan:assess "analyze my app — feature linkage, strong vs weak, vs the market"
+itqan:assess "what should we refactor first?"          # structure-only
 ```
 
 ## What you get
 
 `assessment.md`: a feature-linkage map · **Strong** (with evidence — it says what's good,
 not just what's wrong) · **Needs improvement** ranked by value-vs-effort with the concrete
-fix and which expert flagged it · a cited market position. Optionally a throwaway prototype
+fix and which expert flagged it · **Structure**: hot spots (files high in both churn and
+size, counted from your git history over a stated window) and shallow modules (the deletion
+test: would callers barely change if it were gone?), each rated Strong / Worth exploring /
+Speculative by how much of it was measured. No git history means "churn unmeasured", never
+an estimate · a cited market position. Optionally a throwaway prototype
 of the top recommendation so you can *feel* it before deciding.
 
 ## Hand-offs

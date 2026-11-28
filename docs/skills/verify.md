@@ -13,9 +13,9 @@ flowchart TD
   R --> Q{green?}
   Q -->|yes| IT[independent tester attacks<br/>the spec: negative + exploratory] --> OK[evidence recorded → inspect]
   Q -->|no| B[Part B · root cause]
-  B --> RE[reproduce → localize → trace backward<br/>prod evidence §19 · bisect for regressions]
+  B --> RE[reproduce as ONE command → localize → trace backward<br/>prod evidence §19 · bisect for regressions<br/>stalled: ranked hypotheses, each with what rules it out]
   RE --> PIN[pin repro as a FAILING test]
-  PIN --> FIX[smallest fix at the root] --> GRN[watch it go green<br/>guard in the suite forever]
+  PIN --> FIX[smallest fix at the root] --> GRN[watch it go green<br/>guard in the suite forever] --> CL[remove marked debug lines<br/>search for the marker: empty]
 ```
 
 ## Best cases
@@ -36,7 +36,8 @@ itqan:verify "orders lose their discount sometimes — root-cause it"
 
 An evidence-backed pass/fail (command + output, not vibes) · flaky tests **quarantined as
 defects**, never re-rolled to green · scanners must not regress on changed scope · for bugs:
-a regression test that pins the root cause forever. And the honesty rule: no execution
+a regression test that pins the root cause forever, and temporary debug lines removed, with
+the search that proves it. And the honesty rule: no execution
 capability ⇒ *"cannot verify"* + the exact command for you — never a fabricated green.
 
 ## Hand-offs
