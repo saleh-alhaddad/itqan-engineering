@@ -87,7 +87,7 @@ run, and every check here that matters is one.
 
 ## Executed
 
-**2026-11-28 · the changes listed under [Unreleased], on top of v0.0.13 · one run per case.**
+**2026-11-28 · the code released as v0.0.14 · one run per case.**
 
 | Case | Graders passed | What the run did |
 |---|---|---|

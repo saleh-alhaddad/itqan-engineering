@@ -3,7 +3,7 @@
 All notable changes to the itqan engineering skills suite.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [0.0.14] — 2026-11-28
 
 ### Added
 - **Behaviour evals** (`evals/behavior/`): four cases that run a skill on a seeded repository and grade what it leaves on disk with shell graders — the suite run for real, the ledger parsed, the tree diffed, wrong implementations swapped in to see whether the run's tests notice. No model judges anything. Each grader is itself tested against reference outcomes: every `good-*` must pass, every `bad-*` must fail, and the untouched fixture must fail. CI runs that self-test.
@@ -182,6 +182,7 @@ A full audit of every skill, `CONVENTIONS.md`, and every discipline pack against
 ### Added
 - Initial public release: 12 skills (resumable `engineer` orchestrator, six lifecycle phases, five specialists), shared `conventions.md` (§1–§20), installer/uninstaller with 7-guard validator and 29 tests, and the documentation book published via MkDocs Material to GitHub Pages.
 
+[0.0.14]: https://github.com/saleh-alhaddad/itqan-engineering/compare/v0.0.13...v0.0.14
 [0.0.13]: https://github.com/saleh-alhaddad/itqan-engineering/compare/v0.0.12...v0.0.13
 [0.0.12]: https://github.com/saleh-alhaddad/itqan-engineering/compare/v0.0.11...v0.0.12
 [0.0.11]: https://github.com/saleh-alhaddad/itqan-engineering/compare/v0.0.10...v0.0.11
