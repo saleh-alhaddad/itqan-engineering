@@ -60,6 +60,26 @@ d="$TMP/staging2"; mkdir -p "$d"
   || bad "implicit add behaviour changed; §20.1's silent-path half is stale"
 
 echo
+echo "TEST: §20.1's exposure check on a path the user sent"
+grep -q 'git -C <nearest existing parent> rev-parse --show-toplevel' "$ROOT/CONVENTIONS.md" \
+  && ok "rule prescribes: git -C <nearest existing parent> rev-parse --show-toplevel" \
+  || bad "§20.1 no longer prescribes the rev-parse check — update this test with the rule"
+d="$TMP/expo"; mkdir -p "$d/repo/sub" "$d/vault"
+( cd "$d/repo" && git init -q . )
+top=$(git -C "$d/repo/sub" rev-parse --show-toplevel 2>/dev/null)
+[ -n "$top" ] && [ "$(cd "$top" && pwd -P)" = "$(cd "$d/repo" && pwd -P)" ] \
+  && ok "a folder inside a repo reports that repo's root" \
+  || bad "rev-parse no longer reports the enclosing repo"
+git -C "$d/vault" rev-parse --show-toplevel >/dev/null 2>&1; a=$?
+[ "$a" -ne 0 ] && ok "a folder in no repo exits non-zero ($a)" \
+  || bad "a folder outside any repo reported a repo root"
+# the trap the rule names: a not-yet-created folder INSIDE a repo fails the same way
+git -C "$d/repo/engineering" rev-parse --show-toplevel >/dev/null 2>&1; b=$?
+[ "$b" -eq "$a" ] \
+  && ok "a missing folder inside a repo fails with the same code ($b), so ask from an existing parent" \
+  || bad "missing-folder and not-a-repo now differ ($b vs $a) — §20.1's 'both exit 128' is stale"
+
+echo
 echo "TEST: §11's claim about worktrees on a repo with zero commits"
 d="$TMP/greenfield"; mkdir -p "$d/repo"
 ( cd "$d/repo" && git init -q . && git worktree add ../side >/dev/null 2>&1 ) \

@@ -46,8 +46,11 @@ until then, hold the answers and write nothing.
 
 ## Step 2 — Set up the learning folder (to monitor progress)
 
-Ask where `learning/` should live and who can see it, as §20.1 asks for `engineering/`, and
-record the answer before writing anything. Then create it so progress is trackable, not a
+Ask where `learning/` should live and who can see it, as §20.1 asks for `engineering/`
+(inside the repo, an Obsidian vault, or a path they send, resolved and probed the same
+way), and record the answer before writing anything. Record the format with it in
+`learning/profile.md`: for a vault, every Markdown file here is written as an Obsidian note
+(§20.3), with `itqan-kind` taken from the file's name. Then create it so progress is trackable, not a
 one-off message. Its journal is `learning/log.md` (§2.1), kept apart from `progress.md`, which
 is edited as modules finish: a START entry when a session begins, a DECISION entry for each
 change to the path, and a STOP entry when the session ends, not one per quiz answer.

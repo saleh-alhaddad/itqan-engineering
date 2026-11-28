@@ -19,7 +19,7 @@ Read the section you need; you do not need the whole file for every task.
 | 7 | Quality gates & legal skips | 17 | Freshness — today's date, web-checked |
 | 8 | Multi-agent orchestration | 18 | Closing output — earn every suggestion |
 | 9 | Platform adapters | 19 | Data-driven decisions (production evidence) |
-| 10 | External tools & integrations | 20 | Agent filesystem access & workspace integrity |
+| 10 | External tools & integrations | 20 | Filesystem access & workspace integrity · **20.3** workspace format |
 
 ---
 
@@ -31,9 +31,10 @@ and any run can be resumed.
 **Where that folder lives is the user's choice, and it is asked before anything is written
 (§20.1) — never assumed, never created silently.** Do not default to the project root: on an
 existing repo that silently commits the user's specs and intake records into their team's
-history, which is a decision only they get to make. Once `engineering/ at:` and
-`Workspace exposure:` are recorded in `profile.md`, create the folder at that path if absent
-and use it for everything thereafter.
+history, which is a decision only they get to make. Once `engineering/ at:`,
+`Workspace exposure:` and `Workspace format:` are recorded in `profile.md`, create the folder
+at that path if absent and use it for everything thereafter, writing every file in the
+recorded format (§20.3).
 
 ```
 engineering/
@@ -69,8 +70,8 @@ place above; a file not listed is a bug, whichever skill wrote it. Raw proof (te
 probe results, logs) goes in the task's `evidence/`, never beside the artifacts. Scratch
 work goes to the system temp directory and is deleted before the turn ends. Outside the
 workspace, a run writes only the code and tests its task calls for, plus two personal
-folders the user agreed to: the judgment file in their home directory (§4.1) and `learn`'s
-`learning/` folder. No notes, probes, or helper files in the repo.
+folders the user agreed to: `<home>/itqan/`, holding the judgment file (§4.1) and the
+workspace registry (§20.1), and `learn`'s `learning/` folder. No notes, probes, or helper files in the repo.
 
 **Shared workspaces collide on the number, and on `index.md`** — on a committed workspace
 (§20.1) two people can allocate the same `0007-…` and both append a row. Prevent it:
@@ -114,8 +115,9 @@ allowed is silently skipping it because the orchestrator usually does it.
 
 **Bootstrap rule (any skill, any entry point).** The orchestrator is not the only door in:
 any skill that finds the workspace absent or incomplete bootstraps what it needs before
-writing — and **asking where it goes (§20.1's location + exposure questions) is the first
-step of bootstrapping**, not a step the orchestrator does on your behalf. Then: create
+writing — and **finding out where it goes (§20.1: look where a chosen workspace would
+already be, then ask its location, exposure, and format questions) is the first step of
+bootstrapping**, not a step the orchestrator does on your behalf. Then: create
 `engineering/` **at the recorded path**, allocate the next `tasks/NNNN-<slug>/` folder,
 open `log.md` with its START entry (§2.1), initialize `state.json` (§2), and write the
 task's `index.md` row. Record the actual path
@@ -308,10 +310,13 @@ engineering/ at: <exact path — in a multi-repo workspace (folder a/ holding re
                   one shared workspace in a/, or one per repo inside b/ and c/. Record the
                   chosen path(s); every skill reads/writes there and nowhere else>
 Workspace exposure: <committed (inside a repo, team-visible through git) | gitignored
-                  (inside a repo, private to this machine) | outside-the-repo (central
-                  folder, in no repo's history). Chosen with the path above (§20.1). On
-                  resume, verify it against the repo's actual .gitignore rather than
-                  trusting the record (§5)>
+                  (inside a repo, private to this machine) | outside-the-repo (an Obsidian
+                  vault or any folder the user sent that no repo contains). Chosen with
+                  the path above (§20.1). On resume, verify it against the repo's actual
+                  .gitignore rather than trusting the record (§5)>
+Workspace format: <plain (default) | obsidian — set by §20.1's answer, changed only on the
+                  user's request. Every skill writes its Markdown artifacts in this
+                  format (§20.3), and §20.2's integrity check enforces it>
 Platform:        <host OS + shell, detected once at startup (§9) — every command the agent
                   builds afterwards uses this shell's syntax>
 Agent access:    <how the agent writes to engineering/ — direct | approval-card |
@@ -1555,20 +1560,33 @@ for fix/improve tasks, `verify` uses production evidence to narrow a repro, and
 ## 20. Agent filesystem access & workspace integrity
 
 Real runs fail here first: the runtime's sandbox blocks writes to the chosen `engineering/`
-path, or artifacts end up in chat instead of on disk. Two hard rules close both.
+path, or artifacts end up in chat instead of on disk. Three rules close it: where the
+workspace goes and whether it can be written (§20.1), whether what the ledger claims is
+really on disk (§20.2), and what shape each file is written in (§20.3).
 
 ### 20.1 Resolve the path, prove the access — before any artifact write
 
-1. **Resolve the path first — as a choice, not a prompt for a path.** Both
-   `engineering/ at: <absolute path>` and `Workspace exposure:` must be confirmed and
-   recorded in `profile.md` (and the task's `intake.md`) **before any phase artifact is
-   written**. If unrecorded, ask once — naming the *consequence*, not only the path, because
-   this decides who else can read the user's specs and intake records:
+1. **Resolve the path first — as a choice, not a prompt for a path.**
+   `engineering/ at: <absolute path>`, `Workspace exposure:` and `Workspace format:` must be
+   confirmed and recorded in `profile.md` (and the task's `intake.md`) **before any phase
+   artifact is written**.
+   **Look before asking.** A workspace the user already chose is found, never re-asked:
+   check `<repo>/engineering/profile.md`, then `<parent>/engineering/profile.md`, then this
+   repo's row in the workspace registry (below). A registry row is a claim, not a fact
+   (§14): open the folder it names. Reachable and holding `profile.md` — that is the
+   workspace. **Recorded but unreachable** (a drive not mounted, a vault moved or renamed) —
+   name the missing path and ask. Never bootstrap a fresh workspace because the real one is
+   out of reach: that splits one project's history across two folders.
+   If none is found, ask once — naming the *consequence*, not only the place, because this
+   decides who else can read the user's specs and intake records:
    ```
    1) <repo>/engineering/     inside this repo — the team sees specs, intake, and
                               decisions through git
-   2) <parent>/engineering/   outside it, one private workspace spanning your repos
-   3) a path you name
+   2) an Obsidian vault       you send the vault folder — written as Obsidian notes
+                              (§20.3), so you read and search them in Obsidian
+   3) a path you send         any other folder — or say "parent" for
+                              <parent>/engineering/, one private workspace spanning
+                              your repos
    ```
    **If 1, ask the second half: committed, or gitignored?** Committed = shared history,
    reviewable, travels with the repo. Gitignored = private to this machine, and a teammate
@@ -1586,6 +1604,43 @@ path, or artifacts end up in chat instead of on disk. Two hard rules close both.
    directory — it answers *not ignored* and the lie survives the check. `-v` over `-q` so the
    answer names the rule and the file it came from. Surface that rule and let the user pick —
    unignore it, or switch the answer to gitignored. Never record an exposure git will not honor.
+   **If 2 or 3, the user sends the place — resolve what they sent before trusting it:**
+   - **Make it absolute, and say it back.** Expand `~` and environment variables, resolve a
+     relative path against the current directory, and show the exact final folder you will
+     write into: the user confirms *that* string, not the one they typed. **A link is not a
+     folder** — an `https://…` or `obsidian://…` address names nothing on disk this run can
+     check; ask for the folder path rather than deriving one from it (§14).
+   - **Adopt, never overwrite.** A folder that already holds `profile.md` and `index.md` is a
+     workspace. Read it and continue as a resume (§5); do not bootstrap over it.
+   - **A folder of its own.** A folder that holds other things (a vault's notes, a shared
+     drive's files) gets the workspace as a subfolder, `<sent>/<project>/engineering/`, so
+     the suite's root files never land among the user's and several projects can share one
+     vault. A folder that is empty, absent, or already named for the workspace is used as it
+     is. Either way the say-back line shows the result.
+   - **Obsidian: check that it is a vault, and say what you found.** A vault is an ordinary
+     folder; Obsidian keeps its settings in a configuration folder at the vault root, named
+     `.obsidian` by default. Look for it in the folder sent and in each parent. Found: that
+     parent is the vault root. **Not found is not a refusal**: the user can rename that
+     folder, and a folder they have not opened in Obsidian yet has none. Say you found no
+     vault configuration there and ask: use it anyway, or send another. **Never create,
+     edit, or delete the configuration folder**: it is Obsidian's file, not a workspace file
+     (§1).
+   - **Exposure comes from git, not from the option chosen.** Ask git about the final path:
+     `git -C <nearest existing parent> rev-parse --show-toplevel`. Ask from a folder that
+     exists, because `-C` on one that does not yet fails exactly like "not a repository"
+     (both exit 128) and would report a repo's subfolder as outside it. **Inside a repo** (a
+     vault can be one): ask the committed-or-gitignored half above and prove it the same
+     way. **In none**: record `outside-the-repo`. Outside the repo is not the same as
+     private: a folder another tool syncs or publishes carries the workspace wherever that
+     tool sends it, and the suite cannot see that. Say so in one line, once.
+   - **Remember it for the next session.** A workspace outside the repo it serves cannot be
+     found by looking, so record it in the **workspace registry**: `<home>/itqan/workspaces.md`,
+     beside the judgment file (§4.1), one row per repo — `| repo root | engineering/ at |
+     recorded |` — keyed by the repository root, or the working folder where there is no
+     repository. Name that file in the say-back line, so the user agrees to it with the
+     path. Paths only, nothing else. Probe that write too; if the home folder refuses it,
+     say in one line that the workspace works and the next session will have to be told
+     where it is. Never leave a pointer file in the repo instead (§1).
 2. **Probe the write** — with **file tools, not shell**: write `<engineering>/.write_probe`,
    confirm it exists, delete it — a real write, really verified (§14), no platform assumption.
    Shell-only runtime? The detected platform's syntax (§9); **a command-not-found is not a
@@ -1605,10 +1660,31 @@ path, or artifacts end up in chat instead of on disk. Two hard rules close both.
      (§9) — `templates/bootstrap-engineering-workspace.sh.tmpl` on POSIX,
      `templates/bootstrap-engineering-workspace.ps1.tmpl` on Windows — into a **writable**
      repo (e.g. `<repo>/scripts/`) and run it with approval.
+
+   **A path the user sent can be locked rather than sandboxed, and the remedies differ.**
+   There the probe creates the folder if it is absent, writes `.write_probe`, reads it back,
+   and deletes it. *Permission denied*, *read-only file system*, or *operation not
+   permitted* may then mean the folder itself refuses writes (another owner, a read-only or
+   unmounted volume, an operating-system privacy control over that folder), which a–c do
+   not touch. Quote the error as it came back; when you cannot tell a locked folder from a
+   sandbox, say that. Offer: **unlock it and I re-probe · send another path · use the repo
+   instead.** **Never relocate on your own.** Writing "for now" into the repo, the temp
+   directory, or the chat is the unchosen workspace §1 calls a bug, and it leaves two.
 3. **Verify, never assume.** After any write path is unblocked, list the directory and
    confirm the files exist — "files created" is a claim that requires the listing (§14).
 4. **Record** the chosen method in `profile.md` under `Agent access:` so resumes don't
-   rediscover the problem. See `skills/_shared/workspace-bootstrap.md` for the full playbook.
+   rediscover the problem, and `Workspace format:` — `obsidian` for answer 2, `plain`
+   otherwise (§20.3). See `skills/_shared/workspace-bootstrap.md` for the full playbook.
+
+**These thoughts mean stop — the workspace is about to land somewhere nobody chose:**
+
+| The thought | The reality |
+|---|---|
+| "The path they sent looks writable" | Looking is not writing. Probe it, read the probe back, then record it. |
+| "The probe failed; I'll use the repo for now and move it later" | That is a relocation the user never approved, and "later" leaves two workspaces. |
+| "It's an Obsidian vault, so it's private" | Git and the user's sync tool decide that. Ask git; say what you cannot see. |
+| "There's no `.obsidian` folder, I'll create one" | It is Obsidian's file. Say it is missing and ask. |
+| "No `engineering/` in the repo, so this is a new project" | Check the parent and the registry first. A workspace that is out of reach is not absent. |
 
 ### 20.2 Workspace integrity — the ledger never lies
 
@@ -1664,6 +1740,14 @@ the row was written leaves behind. The check therefore reads **both directions**
   was lost. "Repair it from the ledger" is circular when the ledger is the broken file, and
   rewriting in place destroys the only record of which gates a human actually approved — those
   are re-asked, never assumed (§7).
+- **A second copy of a ledger file** (a sync tool's conflict copy beside `state.json`,
+  `index.md`, or `log.md`) ⇒ **stop and ask which is current.** Two copies mean two
+  machines or two runs wrote at once; choosing by name or date is a guess (§14). Delete
+  neither.
+- **A Markdown artifact not in the recorded format (§20.3)** ⇒ repair the format only. In
+  `obsidian`, a file whose properties block is missing or does not parse gets the block
+  written or fixed, the body untouched. Nothing the user approved changed, so this is not a
+  rebuild and no approval is lost. In `plain`, leave alone a block the user added.
 
 **Non-empty is the floor, not the bar.** A heading-only stub passes "exists, non-empty" and
 satisfies nothing — and a stub is exactly what an interrupted run leaves behind. Each
@@ -1699,3 +1783,72 @@ never whether it says it well; a gate that starts grading prose stops being a ga
 
 Marking a phase `done` whose artifact is missing is not optimism — it is the ledger lying,
 and everything downstream trusts the ledger.
+
+### 20.3 Workspace format — plain files, or Obsidian notes
+
+`Workspace format:` in `profile.md` is `plain` or `obsidian`. §20.1's answer sets it, and
+only the user changes it. Every skill reads it before writing a Markdown file into the
+workspace, and §20.2's check repairs a file that is not in it.
+
+**`plain`** — the artifacts exactly as the skills describe them. Nothing is added.
+
+**`obsidian`** — the same files, the same names, the same tree (§1), the same body. One
+thing is added and one is fixed:
+
+1. **A properties block opens every Markdown file the suite writes**: YAML between two
+   `---` lines, the first of them on line 1, because Obsidian reads properties at the top
+   of the file.
+   ```
+   ---
+   itqan-kind: spec
+   itqan-task: 0007-rate-limit
+   itqan-created: 2026-03-14
+   aliases:
+     - "0007-rate-limit · spec"
+   tags:
+     - itqan
+     - itqan/spec
+   ---
+   ```
+   - `itqan-kind` — the file name without its extension (`profile`, `index`, `log`,
+     `spec`, `plan`, …); a file under `changelog/` is `changelog`.
+   - `itqan-task` — the task folder's name. Omitted on files outside `tasks/`.
+   - `itqan-created` — the date the file was first written. Never updated.
+   - `aliases` — one entry, `<task folder> · <kind>`, or `<project> · <kind>` outside
+     `tasks/`. Every task has a `spec.md`; the alias is what tells them apart when the user
+     searches or links in Obsidian.
+   - `tags` — `itqan` and `itqan/<kind>`, as a YAML list, without `#`.
+
+   The names carry the `itqan-` prefix because Obsidian gives a property name one type
+   across the whole vault: a bare `created` or `task` could collide with a property the
+   user already types differently. The block must be valid YAML: quote any value
+   containing `:` or `#`.
+   **Properties carry identity, never state.** No status, phase, approval, or
+   last-updated property. Status lives in `state.json` and rolls up to `index.md` (§1,
+   §2); a status property is a second ledger, and it will drift from the first.
+2. **Links between artifacts stay relative Markdown links** — `[plan](plan.md)`,
+   `[decisions](../../decisions.md)` — never `[[wikilinks]]`. A wikilink's folder path
+   starts at the vault root, so it bakes in where the workspace sits inside the vault and
+   breaks when the workspace moves; and it resolves nowhere but Obsidian, while the next
+   run reads these files cold (§5). Obsidian resolves Markdown links as well. A space in a
+   link target must be written `%20`; workspace paths contain none.
+
+**What the format never changes.** `state.json` stays JSON and stays the ledger (§2).
+`.json` is not among the file formats Obsidian accepts, so the user reads status in
+`index.md`, one more reason its row must be current (§1). `log.md` entries (§2.1), the
+intake schema (§3), and the `index.md` table keep their shape below the block. Files that
+are appended to get the block once, at creation; appends go at the end as always. Raw
+output under `evidence/` takes no block. A heading-only stub left by the bootstrap script
+(§20.1) gets its block on the first write into it.
+
+**Changing the format, or moving the workspace, is the user's request, never a run's
+inference** — and it is one workspace changing shape or address, never a second copy kept
+in step. The suite does not sync: two live copies of a ledger is the failure §20.2 exists
+to prevent.
+- **Format change:** convert every Markdown artifact in one pass (add or remove the block,
+  touch nothing below it), list the files changed, then update `Workspace format:`.
+- **Move:** resolve and probe the new path as §20.1 does · copy · verify by listing both
+  sides and parsing every `state.json` at the new one · update `engineering/ at:`,
+  `Workspace exposure:`, `Workspace format:`, and the registry row · convert the format if
+  it changed · then **ask before removing the old folder**. If the old one was committed,
+  removing it is a change to the repo and goes through §12.

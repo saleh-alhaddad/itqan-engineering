@@ -20,10 +20,14 @@ On a project the suite hasn't seen, it captures the **project profile** — and 
 - Your role (backend / frontend / mobile / AI / full-stack) — shapes defaults
 - Multi-repo? Which repos it may **implement** in vs **review-only** (a hard write-boundary)
 - Branch + commit format (checked against your CI's rules)
-- **Where the `engineering/` workspace lives** — inside this repo, outside it in a central
-  folder spanning several repos, or a path you name
+- **Where the `engineering/` workspace lives** — inside this repo, in an Obsidian vault you
+  point it at, or any other folder you send (a central one spanning several repos, for
+  example). It repeats the exact folder back, checks it can really write there, and stops
+  to ask if the folder is locked: it never quietly writes somewhere else instead
 - **Who can see it** — if it sits inside a repo: committed (your team reads your specs,
   intake, and decisions through git) or gitignored (private to this machine)
+- **What format it is written in** — plain Markdown, or Obsidian notes when it lives in a
+  vault: the same files with a properties block on top (kind, task, date, alias, tags)
 - Your **platform** — OS and shell, detected rather than asked, so every command it runs is
   correct on Windows, macOS, Linux, or a cloud shell
 

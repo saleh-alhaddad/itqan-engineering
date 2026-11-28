@@ -26,7 +26,7 @@ data-driven decisions (§19), and filesystem access & workspace integrity (§20)
 (§20.1), is a START entry in the task's `log.md`; then set this phase `in_progress` in
 `state.json`. Append a DECISION entry before acting on any choice that shapes the work, and
 a STOP entry before every reply that ends the turn. Write only the files the workspace tree
-names (§1): nothing lost, nothing stray. Before asking a question or deciding, check the
+names (§1), in the format `profile.md` records (§20.3): nothing lost, nothing stray. Before asking a question or deciding, check the
 user's judgment (§4.1) for a confirmed rule that covers it, and journal who decided.
 
 **Grounding (§14) applies throughout:** never let a run — or a worker — present a guess as
@@ -49,9 +49,11 @@ CONSTRUCT's build).
    or detection finds **multiple repos** with no repo-roles recorded — ask the short setup
    questions now and save the answers per §4's axis: discipline (BE/FE/mobile/AI/full-stack)
    · which repos are *implement* vs *review-only* · implement scope (all/ask/selected) ·
-   **where `engineering/` lives and who can see it** — the location *and* the exposure
-   (committed / gitignored / outside the repo), asked as §20.1's options rather than as a path
-   to type → `profile.md`; **whether to learn how they decide** (§4.1's question, only if
+   **where `engineering/` lives, who can see it, and in what format** — the location (inside
+   the repo, an Obsidian vault, or a path they send), the exposure (committed / gitignored /
+   outside the repo), and the format that follows from it (plain, or Obsidian notes), asked
+   as §20.1's options only after looking where §20.1 says a chosen workspace would already
+   be → `profile.md`; **whether to learn how they decide** (§4.1's question, only if
    their personal judgment file does not exist yet); branch & commit format → `standards.md`. Asked once, honored
    forever. On later multi-repo tasks with scope
    `ask`, confirm **which repo this task implements in** before writing anything.
@@ -59,11 +61,14 @@ CONSTRUCT's build).
 2. **Detect the platform, resolve the path, prove the access, check integrity (§20).**
    First record the host **OS and shell** in `profile.md` under `Platform:` (§9) — every
    command you build from here uses that shell's syntax. Then, before *any* artifact write:
-   confirm `engineering/ at:` **and** `Workspace exposure:` are recorded (ask §20.1's options
-   if not); **probe the write** with file tools — if the sandbox blocks it, stop and
-   run the access playbook (approval card / sandbox grant / bootstrap script from
-   `templates/`, see `skills/_shared/workspace-bootstrap.md`) — then run the **workspace
-   integrity check** (§20.2), repairing any required file that's missing. Create the
+   confirm `engineering/ at:`, `Workspace exposure:` **and** `Workspace format:` are recorded
+   (look where §20.1 says, then ask its options if not); **probe the write** with file tools
+   — if the sandbox blocks it, stop and run the access playbook (approval card / sandbox
+   grant / bootstrap script from `templates/`, see `skills/_shared/workspace-bootstrap.md`);
+   if a path the user sent is locked, offer §20.1's three choices and never relocate on your
+   own — then run the **workspace integrity check** (§20.2), repairing any required file
+   that's missing or not in the recorded format. A request to move the workspace or change
+   its format is handled here, by §20.3's procedure, before any task work. Create the
    workspace at the recorded path if absent. Recall
    memory: read `profile.md`, `standards.md`, `decisions.md` (§4), and the user's personal
    judgment file unless it says `off` (§4.1); harvest any finished, unharvested task in this

@@ -47,13 +47,26 @@ to re-run; preferred for bulk creation.
 After any route succeeds: **list the directory and confirm the files** before claiming
 anything was created (§14). Record the working route in `profile.md` → `Agent access:`.
 
+**A path the user sent can be locked, not sandboxed** (§20.1): another owner, a read-only
+or unmounted volume, an operating-system privacy control over that folder. Routes a–c do
+not fix those. Quote the error, and offer: unlock it and re-probe · send another path · use
+the repo instead. Never relocate on your own.
+
+The script's files are heading-only stubs. In an `obsidian` workspace each gets its
+properties block on the first write into it (§20.3).
+
 ## 3 · Placement & exposure reminder
 
-Two one-time choices, asked together at first run and never re-asked (§20.1, recorded per
-§4). **Where:** per-repo, or shared in the parent folder of several repos (a `docs/` repo
-hosting it is common). **Exposure:** if it sits inside a repo, committed (team-visible
-through git) or gitignored (private to this machine) — this decides who else can read the
-user's specs and intake records, so it is asked, never assumed.
+One-time choices, asked together at first run and never re-asked (§20.1, recorded per
+§4) — after looking where a chosen workspace would already be: the repo, its parent, and
+the registry at `<home>/itqan/workspaces.md`. **Where:** inside the repo, in an Obsidian
+vault the user sends, or at any other path they send (the parent folder of several repos
+and a `docs/` repo hosting it are common). **Exposure:** decided by what git says about the
+final path. Inside a repo, committed (team-visible through git) or gitignored (private to
+this machine); in none, outside-the-repo. This decides who else can read the user's specs
+and intake records, so it is asked, never assumed. **Format:** Obsidian notes for a vault,
+plain files otherwise (§20.3).
 
-Record the absolute path in `profile.md` under `engineering/ at:`, the answer under
-`Workspace exposure:`, and which repo plays **workspace host** in the profile's repo roles.
+Record the absolute path in `profile.md` under `engineering/ at:`, the answers under
+`Workspace exposure:` and `Workspace format:`, which repo plays **workspace host** in the
+profile's repo roles, and, for a workspace outside the repo, its row in the registry.

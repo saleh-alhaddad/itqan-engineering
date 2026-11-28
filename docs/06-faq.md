@@ -40,6 +40,18 @@ The one-time setup intake asks exactly this — workspace location *and* exposur
 or gitignored); implement vs review-only repos; scope — and records it in `profile.md`, the
 file holding how the suite operates here (§4's axis). See [Playbook 4](04-playbooks.md).
 
+**Can I keep the workspace in Obsidian?**
+Yes. At the first run, choose "an Obsidian vault" and send the vault folder. The suite
+writes the same files there as Obsidian notes: each opens with a properties block (kind,
+task, created date, an alias, tags) so you can search and filter them. It does not sync
+anything: there is one workspace, in one place. Three things to know. Status is not a
+property: read it in `index.md`, because `state.json` is the ledger and Obsidian does not
+open `.json`. Links between notes are ordinary relative Markdown links, not `[[wikilinks]]`,
+so they survive moving the folder. And if the vault is synced by another tool, a sync
+conflict can leave two copies of the ledger: the suite stops and asks which is current
+rather than picking one. To move an existing workspace into a vault, ask `engineer` to
+move it (§20.3).
+
 **Can it touch my production database?**
 Reads only, and only safely: read-only role on a replica, statement timeout, `EXPLAIN`
 first, single-statement queries, aggregates-only in any saved artifact. It never writes to

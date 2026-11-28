@@ -17,8 +17,8 @@ full text in [CONVENTIONS.md](https://github.com/saleh-alhaddad/itqan-engineerin
   *before* the step it describes, so a session that dies mid-step leaves its intent on disk.
 - **§3** — every clarifying Q&A saved in one schema, plus task **References** (links/tickets).
 - **§4** — memory, split on one axis: `profile.md` = **how the suite operates here** (your
-  role, implement vs review-only repos, workspace path *and* exposure, platform, agent
-  access) · `standards.md` = **how this codebase is written** (stack, test tooling,
+  role, implement vs review-only repos, workspace path, exposure *and* format, platform,
+  agent access) · `standards.md` = **how this codebase is written** (stack, test tooling,
   conventions, branch/commit format) · `decisions.md` (ADRs with the *why*). The axis: if a
   field would change when a *different person* runs the suite on the same repo it's profile;
   if it would change when the *code* changes it's standards.
@@ -97,5 +97,11 @@ full text in [CONVENTIONS.md](https://github.com/saleh-alhaddad/itqan-engineerin
   prove the agent can write there *before* any artifact; if the sandbox blocks it, stop and
   offer the three routes (approval card · granted path · bootstrap script). And the iron
   rule: a phase is never `done` unless its artifact exists on disk, non-empty.
+  The workspace goes where you choose: inside the repo, in an Obsidian vault, or at a path
+  you send. A path you send is repeated back, probed, and remembered in
+  `<home>/itqan/workspaces.md` so the next session finds it; a locked folder stops the run
+  with three choices, never a silent move. **§20.3**: in a vault, every Markdown artifact
+  opens with an Obsidian properties block (identity only, never status), links stay
+  relative Markdown links, and `state.json` stays the ledger.
 
 [← Book index](README.md)

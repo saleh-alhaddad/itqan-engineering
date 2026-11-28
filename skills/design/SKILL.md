@@ -23,7 +23,7 @@ grounding — no guessing (§14), and the ledger (§2), judgment (§4.1), freshn
 (§20.1), is a START entry in the task's `log.md`; then set this phase `in_progress` in
 `state.json`. Append a DECISION entry before acting on any choice that shapes the work, and
 a STOP entry before every reply that ends the turn. Write only the files the workspace tree
-names (§1): nothing lost, nothing stray. Before asking a question or deciding, check the
+names (§1), in the format `profile.md` records (§20.3): nothing lost, nothing stray. Before asking a question or deciding, check the
 user's judgment (§4.1) for a confirmed rule that covers it, and journal who decided.
 
 ## What this skill does (three modes)

@@ -3,6 +3,18 @@
 All notable changes to the itqan engineering skills suite.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **The workspace can live in an Obsidian vault.** §20.1's location question is now three choices: inside the repo, an Obsidian vault, or a path the user sends. In a vault, every Markdown artifact opens with an Obsidian properties block (`itqan-kind`, `itqan-task`, `itqan-created`, `aliases`, `tags`). Properties carry identity, never status; links stay relative Markdown links; `state.json` stays the ledger (new §20.3, new `Workspace format:` field in `profile.md`).
+- **A workspace registry**, `<home>/itqan/workspaces.md`, so a session finds a workspace that lives outside the repo instead of asking again. A recorded workspace that is out of reach stops the run; it is never replaced by a fresh one.
+- §20.3 also covers moving a workspace and changing its format: one workspace changing address, never a second copy kept in sync.
+
+### Changed
+- **A path the user sends is resolved before it is trusted**: made absolute and said back, checked for an existing workspace (adopted, never overwritten), given a subfolder of its own when the folder holds other things, and its exposure read from git rather than from the option chosen.
+- **A locked folder is told apart from a sandbox.** The probe on a user-sent path reads its own write back; a refusal offers unlock and re-probe, another path, or the repo. The run never relocates on its own.
+- §20.2's integrity check now repairs an artifact that is not in the recorded format, and stops on a sync tool's conflict copy of a ledger file.
+
 ## [0.0.12] — 2026-09-29
 
 ### Fixed
