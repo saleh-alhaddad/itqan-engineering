@@ -9,11 +9,12 @@ it. Shipping is an explicit decision with evidence, never an afterthought.
 
 ```mermaid
 flowchart TD
-  C[pre-launch checklist:<br/>verify green NOW · no open Criticals<br/>all changes committed · CI green on THIS commit<br/>NFRs met · migrations safe] --> VER[version: SemVer by observable behavior<br/>annotated tag · consumer changelog]
+  C[pre-launch checklist:<br/>verify green NOW · no open Critical or High<br/>all changes committed · CI green on THIS commit<br/>NFRs met · migrations safe] --> VER[version: SemVer by observable behavior<br/>annotated tag · consumer changelog]
   VER --> RB[rollback plan written FIRST]
-  RB --> RO[staged rollout: team → 5% → 25% → 100%<br/>named metrics · numeric abort thresholds · bake time]
-  RO --> GO{{"👤 GO / NO-GO"}}
-  GO --> POST[post-ship: outcome measured vs spec criteria<br/>Operate runbook in summary.md<br/>incident → rollback → root-cause → postmortem]
+  RB --> RO[rollout PLAN, written not run: team → 5% → 25% → 100%<br/>named metrics · numeric abort thresholds · bake time]
+  RO --> GO{{"👤 GO / NO-GO<br/>merge and production deploy, judged separately"}}
+  GO --> EX[execute only what you approved:<br/>merge · deploy · each stage advance]
+  EX --> POST[post-ship: outcome measured vs spec criteria<br/>Operate runbook in summary.md<br/>incident → rollback → root-cause → postmortem]
 ```
 
 ## Best cases
@@ -34,8 +35,10 @@ itqan:release "ship the new onboarding flow to production"
 
 A written GO/NO-GO block (evidence · integration step · rollout with thresholds · rollback)
 · version + tag + Keep-a-Changelog entry in the same change · an **Operate** runbook for
-on-call (dashboards, alerts, rollback command, failure modes, escalation) · an **Outcome**
-line proving the change worked, not just ran.
+on-call (dashboards, alerts, rollback command, failure modes, escalation) · a **Result**
+line proving the change worked, not just ran. When the code is fit to merge and the system
+is not fit to deploy, it says both: the merge can go ahead on your yes, and the task is
+recorded as blocked on the production deploy, never as shipped.
 
 ## Hand-offs
 

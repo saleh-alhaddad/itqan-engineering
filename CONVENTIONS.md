@@ -300,8 +300,9 @@ changes, it belongs in `standards.md`.
 **`profile.md`** — how the suite operates on this project, captured once by a short setup
 intake and never re-asked:
 ```
-Discipline:      <BE | FE | mobile | AI | full-stack — who is prompting, shapes defaults>
-Role default:    <inferred operating role for this project — the §6 role dial>
+Role default:    <empty unless the user set one for this project ("always treat this as
+                  principal"): the role §6 then starts each task from, still stated and
+                  still theirs to change. Never written from an inference>
 Repos:           <for multi-repo workspaces — each repo marked: implement (may write code) |
                   review-only (scan/review, NEVER write) | workspace-host (holds the shared
                   engineering/ folder; a repo may be both host and implement)>
@@ -375,8 +376,11 @@ Status:       proposed | accepted | superseded by <link>
 Accepted by:  <the user's identity, and the date they said yes; empty while proposed>
 ```
 
-**Recall (on start):** read all three. If they are missing, this is a new project —
-create them after the first meaningful work.
+**Recall (on start):** read all three. If they are missing, this is a new project, and
+bootstrapping creates them (§1): the workspace root requires all of them (§20.2), and
+`profile.md` comes first because it records where the workspace is (§20.1). Each is filled as
+the work produces something worth keeping. An empty registry is honest; a missing one fails
+the integrity check.
 
 **Write (after meaningful work):** append durable facts — decisions and their *why*,
 gotchas discovered, standards confirmed. **Never** write transient chatter, and **never**
@@ -836,9 +840,11 @@ strength: "tests pass" needs the run; "the file was written" needs the listing (
 bug is fixed" needs the original symptom re-tested, not merely code changed.
 
 **Read the count, not only the outcome — a suite that ran nothing is not a suite that
-passed.** Runners disagree about whether zero tests is a failure: `pytest` and
-`python -m unittest` exit non-zero, while `go test ./...` prints `[no test files]` and
-`jest --passWithNoTests` reports success — both **exit 0** having proven nothing. A filename
+passed.** Runners disagree about whether zero tests is a failure, and one of them changed
+its mind: `pytest` exits non-zero; `python -m unittest` exits non-zero from Python 3.12 on
+and **exits 0** with `Ran 0 tests … OK` before that; `go test ./...` prints
+`[no test files]` and `jest --passWithNoTests` reports success, both **exiting 0**. An exit
+code of zero has proven nothing until the count is read. A filename
 outside the discovery pattern is worse: the test exists, fails on disk, and is never
 collected. So step 3 reads **how many tests ran**, and step 4 compares that number against
 what the change should have exercised. Zero collected, or a count that did not grow after
@@ -947,7 +953,10 @@ and honest evidence; it just
 skips the paperwork. The dial moves orchestration-vs-direct-work and ceremony (how many
 artifacts, how much delegation) together, both rising with level. **Evidence never scales
 down**: §5.1 and §5.2 apply to a one-liner exactly as to a platform change. State the inferred role once — *"Treating this as
-Lead-level — say 'senior' or 'principal' to change it."*
+Lead-level — say 'senior' or 'principal' to change it."* A word from the user sets the role
+for that task (`state.json`'s `role`). Only when they say it should hold for the project is
+it written to `profile.md`'s `Role default:` (§4), and each later task starts from that
+instead of from the table, stated the same way and just as easy to change.
 
 ### 6.1 Change-size triage (small → direct, big → plan-then-approve)
 
@@ -1369,9 +1378,10 @@ engineering/changelog/<feature-slug>/<feature-slug>-001.md
 - **Keep the feature's own docs in sync.** If the touched feature or file has existing
   documentation (a `docs/<feature>.md`, a module README, an API doc), update that doc **in
   the same change** — stale docs are worse than no docs, because they're believed.
-- **Multi-project rule:** docs and changelog live **inside the app they describe** — each
-  project/repo keeps its own `engineering/`. Never mix two apps' memory; a change in app A is
-  recorded in app A only.
+- **Multi-project rule:** one app's memory never mixes with another's. With a workspace per
+  repo, each keeps its own `changelog/`. In a workspace shared by several repos (§20.1), the
+  feature folder carries its app's name (`changelog/<app>-<feature>/`), so a change in app A
+  is recorded under app A only. Docs live inside the app they describe either way.
 
 When the user asks "why is this like this?", answer **from the changelog + decisions.md**,
 citing the dated entry, after confirming the code still matches what the entry describes

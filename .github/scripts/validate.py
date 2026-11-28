@@ -325,6 +325,29 @@ def check_standards_fields_are_consumed() -> None:
             err(f"CONVENTIONS.md: §4's standards.md declares '{field}:' but no rule ever reads it")
 
 
+def check_profile_fields_are_consumed() -> None:
+    """Every field in §4's profile.md template must be named by some rule outside it.
+
+    The standards.md check above had no twin, and the gap held two dead fields for many
+    versions: `Discipline:` was asked of every user at setup and read by nothing, and
+    `Role default:` was declared while §6 inferred the role afresh each task. A setup
+    question whose answer changes nothing costs the user a decision and returns none.
+    """
+    conventions = (ROOT / "CONVENTIONS.md").read_text(encoding="utf-8")
+    block = re.search(r"\*\*`profile\.md`\*\* — how the suite operates on this project.*?\n```\n(.*?)```",
+                      conventions, re.S)
+    if not block:
+        err("CONVENTIONS.md: §4's profile.md template not found")
+        return
+    fields = re.findall(r"^([A-Za-z][A-Za-z/ ]+):", block.group(1), re.M)
+    corpus = conventions.replace(block.group(0), "") + "".join(
+        p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("skills/*/SKILL.md")))
+    for field in fields:
+        # `Field:` or `Field: <value>` — a rule may cite the field with the value it tests
+        if f"`{field}:" not in corpus and f"{field}:`" not in corpus:
+            err(f"CONVENTIONS.md: §4's profile.md declares '{field}:' but no rule ever names it")
+
+
 def check_enforced_promises_are_documented() -> None:
     """A frontmatter key that enforces a user-facing promise must appear in the docs.
 
@@ -530,6 +553,7 @@ def main() -> int:
     check_orchestrator_does_not_invoke_skills()
     check_audit_skills_are_forked()
     check_standards_fields_are_consumed()
+    check_profile_fields_are_consumed()
     check_enforced_promises_are_documented()
     check_every_skill_journals()
     check_workspace_tree_is_closed()

@@ -1,7 +1,9 @@
 # Discipline packs
 
-These are not skills — they are reference files that the phase skills (`construct`, `verify`,
-`inspect`) and the orchestrator (`engineer`) load based on the stack detected in the repo.
+These are not skills — they are reference files the skills load based on the stack detected
+in the repo, each reading the section for its own phase: `define` (In DEFINE), `construct`
+(In BUILD), `verify` (In VERIFY), `inspect` (In REVIEW), `release` (In SHIP), plus `design`
+(ui-craft and the UI packs), `harden` (security) and the orchestrator, `engineer`.
 Each pack adds the concerns specific to one surface, without hard-coding any framework.
 
 **A pack is general guidance, not this codebase's rules.** Where the repo already does

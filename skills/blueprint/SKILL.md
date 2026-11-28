@@ -100,7 +100,7 @@ Task artifacts on disk (from a listing run now): log.md · intake.md · spec.md 
 ```
 
 For multi-repo workspaces, every task in the plan names its **target repo** (`Repo:` line) —
-per the profile's implement/review-only roles (§4).
+per `profile.md`'s `Repos:` roles (§4): implement, or review-only and never written to.
 
 ## Step 4b — Fresh-eyes pass, before you present it
 

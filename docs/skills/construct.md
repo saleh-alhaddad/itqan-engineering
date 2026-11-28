@@ -41,8 +41,8 @@ compiler ⇒ no manual `useCallback`; every ecosystem's equivalent), test-craft 
 (real > fake > stub > mock, assert state, DAMP) and the falsifiability bar — every test must
 name the production change that would break it, derive its expectation from the spec rather
 than the code, and (for load-bearing behavior) survive a deliberate mutation check; the
-string-presence and change-detector traps are called out by name, the feature changelog + docs updated **in
-the same change**, and a per-slice circuit breaker (3 failed attempts → surface, don't
+string-presence and change-detector traps are called out by name, the feature's docs updated **in the same change** (its dated changelog entry is written
+once the change is proven, by the skill that closes the task), and a per-slice circuit breaker (3 failed attempts → surface, don't
 grind). Never commits by itself.
 
 ## Hand-offs

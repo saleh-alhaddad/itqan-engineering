@@ -37,7 +37,7 @@ Detect which the user wants from their ask:
 ## Design new / Improve
 
 1. **Intent & inputs.** Establish the human, the task verb, and the intended feeling
-   (ui-craft §1). Pull any design the user has: a connected design tool (Figma) per §10, an
+   (ui-craft rule 1). Pull any design the user has: a connected design tool (Figma) per §10, an
    export, a reference, or a description. If the project has a design system, follow it; if
    not and none is named, **suggest a default fit to the detected stack and confirm** (§6.2)
    — e.g. a component library like shadcn/ui + Tailwind for React web, Material 3 or native

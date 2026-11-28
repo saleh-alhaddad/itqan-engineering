@@ -13,7 +13,7 @@ flowchart LR
   TM --> CK[checklist: OWASP T10 · LLM T10<br/>authz · injection · secrets · deps]
   CK --> VA[variant analysis:<br/>one finding → hunt the CLASS<br/>across the codebase]
   VA --> RPT[security-review.md<br/>Critical → Info, each with fix]
-  RPT --> GATE[Critical unresolved & unwaived<br/>⇒ release is blocked]
+  RPT --> GATE[Critical or High, unresolved & unwaived<br/>⇒ release is blocked]
 ```
 
 ## Best cases
@@ -42,7 +42,7 @@ not one lucky instance. Waiving a finding requires your explicit, recorded accep
 ## Hand-offs
 
 Fixes route through `construct` → `verify` → re-audit of the changed part. `release` treats
-an open Critical as an automatic NO-GO. General code quality stays with `inspect`.
+an open Critical or High as a NO-GO. General code quality stays with `inspect`.
 
 **Pro tip:** run it once on the whole app before your first public launch — the first audit
 sets the baseline the per-change audits then keep clean.

@@ -47,8 +47,8 @@ CONSTRUCT's build).
 
 1. **Setup intake (first run, once).** If `profile.md` lacks the operating fields (§4) —
    or detection finds **multiple repos** with no repo-roles recorded — ask the short setup
-   questions now and save the answers per §4's axis: discipline (BE/FE/mobile/AI/full-stack)
-   · which repos are *implement* vs *review-only* · implement scope (all/ask/selected) ·
+   questions now and save the answers per §4's axis: which repos are *implement* vs
+   *review-only* (`Repos:`) · implement scope (`Implement scope:` — all/ask/selected) ·
    **where `engineering/` lives, who can see it, and in what format** — the location (inside
    the repo, an Obsidian vault, or a path they send), the exposure (committed / gitignored /
    outside the repo), and the format that follows from it (plain, or Obsidian notes), asked
@@ -70,10 +70,11 @@ CONSTRUCT's build).
    that's missing or not in the recorded format. A request to move the workspace or change
    its format is handled here, by §20.3's procedure, before any task work. Create the
    workspace at the recorded path if absent. Recall
-   memory: read `profile.md`, `standards.md`, `decisions.md` (§4), and the user's personal
-   judgment file unless it says `off` (§4.1); harvest any finished, unharvested task in this
-   workspace before new work. If they are missing,
-   this is a new project — you will create them after the first meaningful work.
+   memory: read `profile.md` (its `Preferences:` included), `standards.md`, `decisions.md`
+   (§4), and the user's personal judgment file unless it says `off` (§4.1); harvest any
+   finished, unharvested task in this workspace before new work. If they are missing, this
+   is a new project: bootstrapping creates all four root files now (§1, §20.2), `profile.md`
+   first, and each is filled as the work produces something worth keeping.
 
 3. **Scan the codebase and print a detection report.** Don't just read dependency files —
    scan the code *related to this task*: the modules it will touch and their neighbours.
@@ -149,8 +150,9 @@ CONSTRUCT's build).
      touches architecture): run the **full lifecycle** — DEFINE and PLAN first, and **do not
      start implementing until the user approves the plan**.
 
-   Infer the operating role from the task shape (§6), state it in one line, and let the user
-   override with a word. Do **not** ask them to pick a level.
+   Infer the operating role from the task shape (§6) — or start from `profile.md`'s
+   `Role default:` when the user set one — state it in one line, and let the user override
+   with a word. Do **not** ask them to pick a level.
 
    **Fix or improvement on a running system?** Gather **production evidence first** (§19) —
    error trackers, logs, metrics via connected tools, or, with none connected, write the exact

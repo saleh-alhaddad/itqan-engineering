@@ -24,6 +24,7 @@ mk "$ROOT/index.md"     "Task registry"
 if [ -n "$TASK" ]; then
   T="$ROOT/tasks/$TASK"
   mkdir -p "$T"
+  mk "$T/log.md"    "Journal — $TASK"
   mk "$T/intake.md" "Intake — $TASK"
   [ -s "$T/state.json" ] || { printf '{\n  "task": "%s",\n  "phases": {}\n}\n' "$TASK" > "$T/state.json"; echo "created $T/state.json"; }
 fi

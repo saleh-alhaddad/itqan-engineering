@@ -17,7 +17,6 @@ Here's everything that happens, and why.
 
 On a project the suite hasn't seen, it captures the **project profile** — and never asks again:
 
-- Your role (backend / frontend / mobile / AI / full-stack) — shapes defaults
 - Multi-repo? Which repos it may **implement** in vs **review-only** (a hard write-boundary)
 - Branch + commit format (checked against your CI's rules)
 - **Where the `engineering/` workspace lives** — inside this repo, in an Obsidian vault you
@@ -66,8 +65,9 @@ stack instead of assuming one.
 First, one combined exchange sets up the run — build ambition (MVP or production?) together
 with the three orchestration questions: worker agents `[multi/single]`, task flow
 `[loop/step]`, and commit consent `[gate/pre-approved]`. One interruption, answered once,
-recorded in the ledger. Then intake is one question at a time, each with a best guess so you
-can answer in a word:
+recorded in the ledger. Then intake comes in rounds: the questions that can be answered now
+are asked together, each with a best guess so you can answer in a word, and the ones that
+depend on your answers wait for the next round:
 
 ```
 Q: Reset links expire after — 15 min, 1 hour, or 24 hours? (my guess: 1 hour)
@@ -113,8 +113,8 @@ engineering/
 └── tasks/0001-password-reset/  ← log · intake · spec · plan · verify · review · release · summary · state.json
 ```
 
-`summary.md` ends with an **Operate** runbook (what to watch, how to roll back) and an
-**Outcome** line to fill after the rollout bakes.
+`summary.md` ends with an **Operate** runbook (what to watch, how to roll back) and a
+**Result** line to fill after the rollout bakes.
 
 ## Resuming — the party trick
 

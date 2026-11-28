@@ -80,6 +80,78 @@ git -C "$d/repo/engineering" rev-parse --show-toplevel >/dev/null 2>&1; b=$?
   || bad "missing-folder and not-a-repo now differ ($b vs $a) — §20.1's 'both exit 128' is stale"
 
 echo
+echo "TEST: assess's churn commands — what the listing includes, and what a rename does"
+grep -q 'git log --since=<window> --name-only --format=' "$ROOT/skills/assess/SKILL.md" \
+  && ok "assess prescribes the churn listing" \
+  || bad "assess no longer prescribes the churn listing — update this test with the rule"
+d="$TMP/churn"; mkdir -p "$d"
+( cd "$d" && git init -q . && git config user.email t@t && git config user.name t
+  for i in 1 2 3 4 5; do echo "v$i" >> hot.py; [ "$i" -le 2 ] && echo "v$i" >> cold.py
+    git add -A; git commit -qm "c$i"; done
+  git mv cold.py renamed.py && git commit -qm rename
+  echo x > gone.py && git add -A && git commit -qm add && git rm -q gone.py && git commit -qm rm )
+list=$(git -C "$d" log --since="12 months ago" --name-only --format= | grep -v '^$')
+[ "$(printf '%s\n' "$list" | grep -c '^hot.py$')" -eq 5 ] \
+  && ok "one line per touch: a file changed in 5 commits is listed 5 times" \
+  || bad "the churn listing no longer yields one path per touching commit"
+printf '%s\n' "$list" | grep -q '^gone.py$' \
+  && ok "a deleted file is still listed, as the rule warns (keep only paths that exist)" \
+  || bad "deleted files no longer appear — assess's 'keep only paths that still exist' is stale"
+plain=$(git -C "$d" log --oneline -- renamed.py | wc -l | tr -d ' ')
+follow=$(git -C "$d" log --follow --oneline -- renamed.py | wc -l | tr -d ' ')
+[ "$plain" -lt "$follow" ] \
+  && ok "a rename splits the count ($plain without --follow, $follow with), so re-count with --follow" \
+  || bad "--follow no longer changes the count ($plain vs $follow) — assess's rename note is stale"
+[ "$(git -C "$d" rev-parse --is-shallow-repository)" = "false" ] \
+  && git clone -q --depth 1 "file://$d" "$d-shallow" 2>/dev/null \
+  && [ "$(git -C "$d-shallow" rev-parse --is-shallow-repository)" = "true" ] \
+  && ok "a shallow clone answers true: churn there is unmeasured" \
+  || bad "the shallow-repository check no longer tells a shallow clone from a full one"
+
+echo
+echo "TEST: the bootstrap script creates what §20.2 requires before any phase runs"
+d="$TMP/bootstrap"; mkdir -p "$d"
+sed -e "s|{{ENGINEERING_ROOT}}|$d/engineering|" -e "s|{{TASK_SLUG}}|0001-probe|" \
+  "$ROOT/templates/bootstrap-engineering-workspace.sh.tmpl" > "$d/bootstrap.sh"
+bash "$d/bootstrap.sh" >/dev/null 2>&1 && ok "the instantiated script runs" || bad "the instantiated bootstrap script fails"
+missing=""
+for f in profile.md standards.md decisions.md index.md tasks/0001-probe/log.md \
+         tasks/0001-probe/intake.md tasks/0001-probe/state.json; do
+  [ -s "$d/engineering/$f" ] || missing="$missing $f"
+done
+[ -z "$missing" ] && ok "root files, and log.md, intake.md and state.json for the task, are on disk" \
+  || bad "the script leaves §20.2's creation-time files missing:$missing"
+python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$d/engineering/tasks/0001-probe/state.json" 2>/dev/null \
+  && ok "the state.json it writes parses" || bad "the state.json it writes does not parse"
+echo "user content" >> "$d/engineering/profile.md"; bash "$d/bootstrap.sh" >/dev/null 2>&1
+grep -q "user content" "$d/engineering/profile.md" \
+  && ok "a second run leaves existing content alone" || bad "re-running the script overwrote a file"
+
+echo
+echo "TEST: §5.1's claim about a suite that ran nothing, per runner"
+grep -q 'exits non-zero from Python 3.12 on' "$ROOT/CONVENTIONS.md" \
+  && ok "§5.1 states the unittest behaviour by version" \
+  || bad "§5.1 no longer states unittest's zero-test exit code by version — update this test"
+d="$TMP/zerotests"; mkdir -p "$d/tests"
+( cd "$d" && python3 -m unittest discover -s tests >/dev/null 2>&1 ); rc=$?
+if python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'; then
+  [ "$rc" -ne 0 ] && ok "python $(python3 -c 'import platform;print(platform.python_version())'): unittest with zero tests exits $rc" \
+    || bad "unittest with zero tests exits 0 on Python 3.12+ — §5.1 is stale"
+else
+  [ "$rc" -eq 0 ] && ok "python $(python3 -c 'import platform;print(platform.python_version())'): unittest with zero tests exits 0, as §5.1 warns" \
+    || bad "unittest with zero tests exits $rc before Python 3.12 — §5.1 is stale"
+fi
+if command -v go >/dev/null 2>&1; then
+  d="$TMP/gozero"; mkdir -p "$d"
+  ( cd "$d" && printf 'module example.com/x\n\ngo 1.20\n' > go.mod && printf 'package x\n\nfunc F() int { return 1 }\n' > x.go
+    out=$(go test ./... 2>&1); [ $? -eq 0 ] && echo "$out" | grep -q 'no test files' ) \
+    && ok "go test with no test files prints [no test files] and exits 0" \
+    || bad "go test no longer exits 0 with no test files — §5.1 is stale"
+else
+  ok "go is not installed here: its half of the claim was not checked on this machine"
+fi
+
+echo
 echo "TEST: §11's claim about worktrees on a repo with zero commits"
 d="$TMP/greenfield"; mkdir -p "$d/repo"
 ( cd "$d/repo" && git init -q . && git worktree add ../side >/dev/null 2>&1 ) \

@@ -74,7 +74,7 @@ Build the way this codebase already builds: `standards.md`'s `Stack:` and `Conve
 (§4) record what was detected — language, framework, naming, structure, error handling — and
 they are the answer to "how is this normally written here", not your own habits. Read them
 before the first line; a pattern they do not cover is one to take from the sibling files
-(§17), and worth adding once you have.
+(§4.2), and worth adding once you have.
 
 Name things in the project's own words: `standards.md`'s `Domain terms:` (§4) is the
 vocabulary the spec and plan already use, so an identifier that renames a recorded term makes
@@ -141,7 +141,10 @@ Apply them to every test you write:
    currently returns writes yesterday's behavior into a test and calls it a specification.
 3. **Mutate once to confirm.** On anything load-bearing, break the production line on purpose,
    watch the test go red, then restore. That is the only direct proof the test guards the
-   behavior you think it guards.
+   behavior you think it guards. Make the break one edit and undo that same edit. A copy of
+   the original, if you need one, goes in the system temp directory and is deleted in the
+   same step (§1), never beside the repo. Then run the test green again: a restore you did
+   not re-run is a guess (§5.1).
 
 **Two traps that pass RED and still protect nothing:**
 
@@ -179,7 +182,7 @@ removed only when the behavior is gone. A passing suite that no longer describes
 behavior is worse than a failing one; and an existing test that must be *modified* to pass
 is a behavior change — confirm it with the user (never silently).
 
-**Route user-facing copy through the recorded source.** The profile's `Copy source:` (§4)
+**Route user-facing copy through the recorded source.** `standards.md`'s `Copy source:` (§4)
 says where strings live — local i18n files or an external content tool (e.g. Ditto, a CMS).
 Never hardcode display text past it; if no source is recorded yet on an app with user-facing
 text, ask once and record it.

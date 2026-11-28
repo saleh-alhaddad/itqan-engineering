@@ -138,7 +138,9 @@ ledger — then record a `harden` entry in `state.json.phases` — `approved: tr
 **that has a Coverage section** (no coverage, no pass: a clean result is a set of absence
 claims, and each needs its search), or
 `waived: true` only on the user's explicit acceptance of open findings (§2) — so a resumed
-run re-proves the security gate instead of trusting it. Critical/High must be fixed (or
+run re-proves the security gate instead of trusting it. Set the phase `done` once the
+report is on disk, and `validated` only when no Critical or High finding is open: each one
+resolved on evidence, or waived by the user (§5). Critical/High must be fixed (or
 defensibly, explicitly accepted by the user) before ship.
 **List the findings and let the user choose, per finding:** fix now, accept (with its risk
 recorded in `decisions.md`), or a follow-up. For a **Critical or High**, a follow-up still
@@ -155,7 +157,7 @@ the user confirming it was rotated, and its removal from history is a separate d
 - **Produces:** `security-review.md`; fixes routed to construct/verify.
 - **Receives from:** `engineer` (auto-scheduled when a change touches auth, PII, payments,
   secrets, or a new public surface — a rule, not luck) or a direct user request.
-- **Hands off to:** `construct` (fixes), `release` (blocks ship on unresolved Critical).
+- **Hands off to:** `construct` (fixes), `release` (blocks ship on an unresolved Critical or High).
   Distinct from `inspect` (general code review) and `assess` (whole-app feature health).
 
 ## Self-review (author's notes)

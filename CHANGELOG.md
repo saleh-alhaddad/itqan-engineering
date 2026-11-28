@@ -3,6 +3,27 @@
 All notable changes to the itqan engineering skills suite.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Behaviour evals** (`evals/behavior/`): four cases that run a skill on a seeded repository and grade what it leaves on disk with shell graders — the suite run for real, the ledger parsed, the tree diffed, wrong implementations swapped in to see whether the run's tests notice. No model judges anything. Each grader is itself tested against reference outcomes: every `good-*` must pass, every `bad-*` must fail, and the untouched fixture must fail. CI runs that self-test.
+- **`assess` measures structure.** Churn per file from git history over a stated window, size, and caller counts; hot spots are files high in both churn and size; shallow modules are found by the deletion test. Each candidate is rated Strong / Worth exploring / Speculative by how much of it was measured, and "churn unmeasured" is a valid entry. A structure-only ask runs the engineer lens alone.
+- **`verify` Part B**: the reproduction becomes one command with an exit code before anything is localized; temporary instrumentation carries one marker and step 7 removes it, with the empty search recorded as evidence; a stalled trace becomes 3–5 ranked causes, each with the observation that would rule it out, shown to the user before any is tested.
+
+### Fixed
+A full read of `CONVENTIONS.md`, all twelve skills and the packs, looking for rules that are wrong, contradict each other, or are never reached:
+- **§5.1 stated that `python -m unittest` exits non-zero on zero tests.** It does from Python 3.12; before that it prints `Ran 0 tests … OK` and exits 0. The text now says so, and CI runs the claim.
+- **Two `profile.md` fields nothing read.** `Discipline:` was asked of every user at setup and consumed by no rule: the question is gone. `Role default:` now has a writer (the user saying a role should hold for the project) and a reader (§6). `validate.py` gains the check that would have caught both.
+- **Pack sections nothing loaded.** `define` designs schemas and contracts and loaded no pack; it now loads the stack and concern packs' "In DEFINE". `release` loaded only `devops.md`; it now loads "In SHIP" from the stack and concern packs, `database.md` whenever a migration ships.
+- **`release` allowed two verdicts and gave the ledger no rule for when they differ.** Merge GO with production NO-GO is now `blocked-on: production deploy`, never `shipped`; a project with no deployment says the deploy verdict is `n/a`.
+- **Root files "created after the first meaningful work"** (§4, `engineer`) contradicted §20.1 and §20.2, which need `profile.md` before any artifact and all four at the root.
+- **`verify`'s "never re-run an unchanged test command"** contradicted §5.1's "a moment ago is not now". It now scopes itself to this run, with nothing changed.
+- **§13.1's "each repo keeps its own `engineering/`"** contradicted the shared-workspace option. A shared workspace names the changelog folder for its app.
+- **The bootstrap playbook carried a second, drifted copy of §20.2's table** and told runs to repair "from chat". It now points at §20.2 and §5. Both bootstrap scripts create `log.md`, which §20.2 requires at task creation; CI now runs the bash one.
+- `discover`'s no-web-access rule lived only in its author's notes; it is a step now. `harden` says when its phase is `done` and `validated`, as `inspect` and `design` do. `construct` says where the original is held during a mutation check.
+- Wrong references: `construct` cited §17 for following sibling files (§4.2) and called `Copy source:` a profile field (it is in `standards.md`); `discover`'s read-list had two declarations appended to another sentence; `ui-craft §N` read as a CONVENTIONS section.
+- Docs that described older behaviour: intake asked "one question at a time" (it asks in rounds), `summary.md`'s `Outcome` line where the field is `Result`, the release diagram running the rollout before the GO, the changelog entry written during the build, and "an open Critical blocks the ship" where a High does too.
+
 ## [0.0.13] — 2026-11-28
 
 ### Added

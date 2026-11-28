@@ -1,21 +1,19 @@
 # Workspace bootstrap & access playbook
 
-Referenced by `engineer`, `define`, `blueprint`, and `construct` (CONVENTIONS §20). Use this
-when the `engineering/` workspace must be created, repaired, or the runtime blocks writes.
+Referenced by CONVENTIONS §20.1 and by `engineer`'s startup, which every other skill's
+bootstrap follows (§1). Use this when the `engineering/` workspace must be created,
+repaired, or the runtime blocks writes.
 
-## 1 · Integrity checklist (what must exist on disk)
+## 1 · What must exist on disk
 
-| Scope | Required, non-empty |
-|---|---|
-| `engineering/` root | `profile.md` · `standards.md` · `decisions.md` · `index.md` |
-| every `tasks/NNNN-<slug>/` | `intake.md` · `state.json` · a row in `index.md` |
-| after define | `spec.md` |
-| after blueprint | `plan.md` |
-| after inspect / harden / design | `review.md` / `security-review.md` / `design-review.md` |
-| at close-out | `summary.md` |
+**§20.2's required-artifacts table is the list; it is not repeated here**, because a second
+copy drifts from the first. The bootstrap script creates the part of it that exists before
+any phase runs: the four root files, and for a task its `log.md`, `intake.md` and
+`state.json`. The task's `index.md` row is written by the run, not the script.
 
 A ledger phase is `done` only when its file is on disk (§20.2). Missing-but-marked-done ⇒
-downgrade to `in_progress`, repair from chat/ledger content, then continue.
+downgrade to `in_progress` and repair it under §5's rule: a rebuilt spec, plan, intake or
+waiver comes back unapproved, and evidence is re-run, never rebuilt from chat or memory.
 
 ## 2 · When writes are blocked (sandbox / admin policy)
 

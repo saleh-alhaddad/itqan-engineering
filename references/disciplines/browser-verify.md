@@ -16,14 +16,15 @@ the runtime offers.
   interacting; any error during the exercised flow fails verification. An "unrelated"
   pre-existing error gets logged as a defect, not ignored.
 - **Screenshot evidence.** Capture before/after screenshots of the changed surface — they
-  are the visual-regression record attached to the task folder (reference them from
-  `review.md`/`summary.md`; don't paste raw images into prose docs).
+  are the visual-regression record, saved in the task's `evidence/` folder (§1: raw proof
+  never sits beside the artifacts) and referenced from `verify.md`/`review.md`, not pasted
+  into prose docs.
 - **Prove a11y from the accessibility tree, not the pixels.** Read the accessibility tree:
   every interactive element has a role and label, focus order matches visual order, the
   changed flow is completable by keyboard. An a11y claim without a tree read is an assertion,
   not evidence (§14).
 - **Exercise, don't inspect:** click the real flow, submit the real form, resize, tab
-  through — states (loading/empty/error/success) rendered for real (ui-craft §21–23).
+  through — states (loading/empty/error/success) rendered for real (ui-craft rules 21–23).
 
 ## Network-failure triage (when the UI misbehaves)
 

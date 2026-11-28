@@ -75,9 +75,10 @@ full text in [CONVENTIONS.md](https://github.com/saleh-alhaddad/itqan-engineerin
   diagnosed and fixed, never silently `--no-verify`'d.
 - **§12** — never auto-commit: work ends with a per-file summary + risks + "not touched" +
   a suggested message; you approve; push always asks; commit messages never mention AI.
-- **§13** — `summary.md` (handoff + **Operate** runbook + **Outcome**) and **13.1** the
-  per-feature **changelog** — dated entry for every change, size-rotated, docs updated in
-  the same change: the app's memory.
+- **§13** — `summary.md` (handoff + **Operate** runbook + the post-ship **Result**) and
+  **13.1** the per-feature **changelog** — a dated entry for every change, written once the
+  change is proven, size-rotated, with the feature's docs updated in the same change: the
+  app's memory.
 
 ## Honesty & modern practice (§14–§19)
 

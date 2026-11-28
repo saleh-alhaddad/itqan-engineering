@@ -60,6 +60,7 @@ learning/
 ├── profile.md      # level, goal, stack, pace, delivery mode, content language
 ├── roadmap.md      # the ordered path (phases → modules → milestones → projects)
 ├── progress.md     # the ledger: each module todo | in-progress | done, + current position
+├── log.md          # the journal: START, DECISION, STOP per session (§2.1)
 └── modules/
     ├── 01-<topic>/notes.md      # explanations, examples (in the chosen language)
     └── 02-<topic>/exercises.md  # tasks/quizzes, for proactive mode

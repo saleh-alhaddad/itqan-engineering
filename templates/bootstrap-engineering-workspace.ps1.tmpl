@@ -44,6 +44,7 @@ New-IfMissing (Join-Path $Root 'index.md')     'Task registry'
 if ($Task) {
   $T = Join-Path (Join-Path $Root 'tasks') $Task
   New-Item -ItemType Directory -Force -Path $T | Out-Null
+  New-IfMissing (Join-Path $T 'log.md')    "Journal — $Task"
   New-IfMissing (Join-Path $T 'intake.md') "Intake — $Task"
   $StateFile = Join-Path $T 'state.json'
   if (Test-HasContent $StateFile) {

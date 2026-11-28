@@ -98,8 +98,8 @@ is also invocable on its own.
 
 | Skill | What it does |
 |---|---|
-| [harden](docs/skills/harden.md) | Threat model + OWASP audit; an open Critical blocks the ship |
-| [assess](docs/skills/assess.md) | Five-expert app health report: strong vs weak features, vs the market |
+| [harden](docs/skills/harden.md) | Threat model + OWASP audit; an open Critical or High blocks the ship |
+| [assess](docs/skills/assess.md) | Five-expert app health report: strong vs weak features, vs the market; measured hot spots and shallow modules |
 
 **People**
 
@@ -203,7 +203,9 @@ engineering/
     └── state.json        # the phase ledger (status / validated / approved)
 ```
 
-The tree is closed: the suite writes nothing outside it except the code your task calls for.
+The tree is closed: outside it the suite writes only the code your task calls for, and two
+personal folders you agree to first — `itqan/` in your home directory (how you decide, and
+where each repo's workspace lives when it is outside the repo) and `learn`'s `learning/`.
 
 Distilled decisions only — never your source pasted verbatim, never raw PII.
 

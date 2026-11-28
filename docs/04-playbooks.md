@@ -23,7 +23,7 @@ itqan:engineer "orders sometimes lose their discount — find how often and fix 
 1. Fix-intent on a running system → **§19 evidence first**: it writes read-only queries from your schema → *"0.4% of orders since May 12, all with stacked coupons."*
 2. `verify` Part B: repro narrowed → **pinned as a failing test** → `git bisect` fingers the commit.
 3. Smallest fix at the root → repro test goes green → guards forever.
-4. Change summary + risks → your commit → `release` (fast path) → **Outcome:** re-run the query, rate = 0%.
+4. Change summary + risks → your commit → `release` (fast path) → **Result:** re-run the query, rate = 0%.
 
 ## Playbook 3 — Reviewing a teammate's PR
 
@@ -63,7 +63,7 @@ itqan:harden "full security review before public launch"
 → 5-step threat model (assets → entry points → actors → trust boundaries → STRIDE each) →
 OWASP/LLM checklists → **variant analysis** (classes, not instances) →
 ranked `security-review.md` → Critical/High fixed via construct→verify → re-audit →
-`release` will not GO over an open Critical. Waivers require your explicit recorded acceptance.
+`release` will not GO over an open Critical or High. Waivers require your explicit recorded acceptance.
 
 ## Playbook 7 — Quarterly product thinking
 

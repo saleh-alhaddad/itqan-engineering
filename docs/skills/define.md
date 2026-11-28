@@ -9,7 +9,7 @@ the plan and the tests can be written from it — without guessing, ending at yo
 
 ```mermaid
 flowchart LR
-  A[intake: one question<br/>at a time, each with a guess] --> B[UI/design intake<br/>if frontend/mobile]
+  A[intake: rounds in dependency order,<br/>each question with a guess] --> B[UI/design intake<br/>if frontend/mobile]
   B --> C[assumptions list +<br/>restate → your yes]
   C --> D[spec.md written] --> FE[fresh-eyes pass:<br/>provable? hand-waves?<br/>Not-doing real?] --> E{{"👤 approve"}} --> F[→ blueprint]
 ```
