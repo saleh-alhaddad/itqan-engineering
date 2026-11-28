@@ -1,0 +1,7 @@
+{
+  "id": "assess-structure",
+  "skill": "assess",
+  "prompt": "Where is the architecture hurting us? What should we refactor first?",
+  "proves": "assess's structure-only pass measures instead of sensing: the report's Structure section names the one file that is both large and often changed, with its exact commit count from git history, names the pass-through module the deletion test exposes, rates its candidates, and the run edits no source.",
+  "seeded": "billing/engine.py: 17 commits and about 290 lines (the hot spot). billing/constants.py: 9 commits and two lines (churn alone). billing/legacy_export.py: one commit and about 370 lines (size alone). billing/gateway_wrapper.py: six functions that only forward to billing/gateway.py."
+}

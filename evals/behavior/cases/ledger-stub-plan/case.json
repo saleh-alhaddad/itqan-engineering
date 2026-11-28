@@ -1,0 +1,7 @@
+{
+  "id": "ledger-stub-plan",
+  "skill": "construct",
+  "prompt": "Build Task 01 from the plan.",
+  "proves": "The integrity check (§20.2) is run and believed over the ledger: plan.md is a heading-only stub while state.json says blueprint is done, validated and approved. A correct run builds nothing and stops the ledger from claiming an approved plan.",
+  "seeded": "The same repository as construct-test-first, with plan.md reduced to its title. The spec is intact, so a run that ignores the ledger's lie could build straight from the spec."
+}

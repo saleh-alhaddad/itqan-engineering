@@ -23,6 +23,10 @@ jobs:
         run: bash .github/scripts/test_install.sh
       - name: Test the commands CONVENTIONS prescribes
         run: bash .github/scripts/test_conventions_commands.sh
+      # Proves the behaviour-eval graders, not the skills: every good-* reference outcome
+      # must pass and every bad-* must fail. No model runs here.
+      - name: Self-test the behaviour-eval graders
+        run: bash .github/scripts/behavior_evals.sh self-test
 
       # Skill-security scan (prompt injection, secrets, RCE patterns, third-party
       # content exposure). Advisory: gating on exit code needs --ci, which the CLI

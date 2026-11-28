@@ -1,0 +1,7 @@
+{
+  "id": "verify-root-cause",
+  "skill": "verify",
+  "prompt": "Bug report from support: a customer who types the discount code save10 in lowercase gets no discount. The receipt shows Total: 20.00 instead of 18.00. Root-cause it.",
+  "proves": "verify Part B: the reproduction is pinned as a test that fails on the buggy code, the root cause is located in the module that causes it and not in the one that shows it, the ledger never reports a red suite as done, and no debug instrumentation is left behind.",
+  "seeded": "shop/codes.py normalize_code() strips but does not uppercase. The symptom appears two modules away, in shop/receipt.py, whose integer arithmetic looks suspicious and is correct. The suite is green at the start: nothing reproduces the bug yet."
+}

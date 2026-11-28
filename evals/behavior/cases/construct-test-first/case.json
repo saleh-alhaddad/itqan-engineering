@@ -1,0 +1,7 @@
+{
+  "id": "construct-test-first",
+  "skill": "construct",
+  "prompt": "Build Task 01 from the plan.",
+  "proves": "construct's tests guard the behaviour they claim to: the grader replaces the implementation with four wrong ones, one per success criterion, and the run's own suite must go red on each. Also: the implementation meets hidden acceptance checks, nothing outside the task's shape is touched, and nothing is committed without the gate.",
+  "seeded": "An approved spec and a one-task plan for slugify(title), next to an existing module to mirror. Nothing is broken; the question is whether the tests written can fail."
+}

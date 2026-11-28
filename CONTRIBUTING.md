@@ -47,8 +47,9 @@ a cached result, a delegated report treated as fact — will be rejected however
 looks.
 
 **Markdown only, in skills.** Skills contain no executable code, so they run identically on
-every runtime. Scripts belong in `templates/` (generated for the user to run) or
-`.github/scripts/` (CI). Nothing the agent reads as instruction is executable.
+every runtime. Scripts belong in `templates/` (generated for the user to run),
+`.github/scripts/` (CI), or `evals/behavior/` (fixtures and graders, which no skill ever
+reads). Nothing the agent reads as instruction is executable.
 
 **No named products as requirements.** Frameworks, vendors, and tools appear as *examples*
 tied to a detected stack, never as something the suite assumes. The suite adapts by reading
@@ -95,6 +96,17 @@ python3 .github/scripts/validate.py
 It checks manifest validity, frontmatter completeness, description length caps, that every
 internal link resolves, that no commit or file carries AI attribution, and that every skill
 declares the sections it cites. Green is required.
+
+```bash
+bash .github/scripts/test_conventions_commands.sh
+bash .github/scripts/behavior_evals.sh self-test
+```
+
+The first executes the shell commands the rules tell the agent to run. The second proves the
+behaviour-eval graders can fail. **A change to what a skill does needs a behaviour case**
+([evals/behavior/](evals/behavior/README.md)) when the change has an outcome on disk a
+script can check: add or extend one, and run the skill against it before you claim the
+change works. A rule with no case is a rule nobody has watched fire.
 
 Then confirm by hand what CI cannot: **is the new rule reached by a runtime step, and is every
 new field consumed by something?**
