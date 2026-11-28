@@ -3,7 +3,7 @@
 All notable changes to the itqan engineering skills suite.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [0.0.13] — 2026-11-28
 
 ### Added
 - **The workspace can live in an Obsidian vault.** §20.1's location question is now three choices: inside the repo, an Obsidian vault, or a path the user sends. In a vault, every Markdown artifact opens with an Obsidian properties block (`itqan-kind`, `itqan-task`, `itqan-created`, `aliases`, `tags`). Properties carry identity, never status; links stay relative Markdown links; `state.json` stays the ledger (new §20.3, new `Workspace format:` field in `profile.md`).
@@ -161,6 +161,7 @@ A full audit of every skill, `CONVENTIONS.md`, and every discipline pack against
 ### Added
 - Initial public release: 12 skills (resumable `engineer` orchestrator, six lifecycle phases, five specialists), shared `conventions.md` (§1–§20), installer/uninstaller with 7-guard validator and 29 tests, and the documentation book published via MkDocs Material to GitHub Pages.
 
+[0.0.13]: https://github.com/saleh-alhaddad/itqan-engineering/compare/v0.0.12...v0.0.13
 [0.0.12]: https://github.com/saleh-alhaddad/itqan-engineering/compare/v0.0.11...v0.0.12
 [0.0.11]: https://github.com/saleh-alhaddad/itqan-engineering/compare/v0.0.10...v0.0.11
 [0.0.10]: https://github.com/saleh-alhaddad/itqan-engineering/compare/v0.0.9...v0.0.10
